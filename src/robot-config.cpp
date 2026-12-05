@@ -7,6 +7,8 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 //Left & right motor groups
 pros::MotorGroup left_motor_group({1,2,3});
 pros::MotorGroup right_motor_group({4,5,6});
+pros::Motor intake1(9);
+pros::Motor intake1(10);
 
 //drivetrain settings
 

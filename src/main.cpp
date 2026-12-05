@@ -26,7 +26,9 @@ void on_center_button() {
  * All other competition modes are blocked by initialize; it is recommended
  * to keep execution time for this mode under a few seconds.
  */
-void initialize() {}
+void initialize() {
+
+}
 
 /**
  * Runs while the robot is in the disabled state of Field Management System or
@@ -92,6 +94,17 @@ lemlib::ExpoDriveCurve steer_curve(3, // joystick deadband out of 127
                                   10, // minimum output where drivetrain will move out of 127
                                   1.019 // expo curve gain
 );
+
+//controllers commands ig WIP
+    if(controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)){
+        intake_piston1.set_value(true);
+        intake_piston2.set_value(true);
+    }else{
+        intake_piston1.set_value(false);
+        intake_piston2.set_value(false);
+    }
+    intake1.move(true);
+    intake2.move(true);
 
 // create the chassis
 lemlib::Chassis chassis(drivetrain,lateral_controller,angular_controller,sensors,&throttle_curve, &steer_curve);
