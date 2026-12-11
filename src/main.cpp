@@ -106,6 +106,16 @@ lemlib::ExpoDriveCurve steer_curve(3, // joystick deadband out of 127
     intake1.move(true);
     intake2.move(true);
 
+//other intake
+    if(controller.get_digital(pros::E_CONTROLLER_DIGITAL_A)){
+        intake_piston1.set_value(true);
+        intake_piston2.set_value(true);
+    }else if(controller.get_digital(pros::E_CONTROLLER_DIGITAL_Y)){
+        intake_piston1.set_value(false);
+        intake_piston2.set_value(false);
+    }
+
+
 // create the chassis
 lemlib::Chassis chassis(drivetrain,lateral_controller,angular_controller,sensors,&throttle_curve, &steer_curve);
        
